@@ -40,3 +40,7 @@ dialog button:focus-visible{outline:2px solid var(--base);outline-offset:3px}
  .hero-small{position:relative;right:auto;bottom:auto;width:44%;margin:-10px 12px 0 auto;border-width:3px;box-shadow:none}
  .hero-copy{padding-top:12px}
 }
+
+/* Landscape hero portrait: preserve the entire face at narrow split widths. */
+@media (min-width:761px){.hero-portrait .photo-open img{object-position:center center}.hero-small{width:28%;right:3%;bottom:3%}}
+@media (min-width:761px) and (max-width:1050px){.hero-portrait .photo-open img{object-fit:contain;object-position:center center}.hero-small{width:30%;bottom:3%}}
