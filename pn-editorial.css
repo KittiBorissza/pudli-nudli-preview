@@ -20,3 +20,13 @@ dialog button:focus-visible{outline:2px solid var(--base);outline-offset:3px}
 @media(max-width:980px){.hero-copy{padding:30px}.hero h1{font-size:clamp(2.6rem,5.2vw,5rem)}.navlinks{gap:9px;font-size:12px}}
 @media(max-width:760px){.section{padding-block:44px}.hero-copy{padding:26px 20px 34px}.hero h1{font-size:clamp(2.65rem,11vw,4.25rem)}.hero .litter-link{margin-top:18px;padding-top:12px}.hero-portrait .photo-open{aspect-ratio:1.25}.story-photos.single-photo .photo-open{aspect-ratio:5/4}.values{grid-template-columns:1fr}.puppy-text-panel{aspect-ratio:4/5}.photo-open::after{width:26px;height:26px;bottom:7px;right:7px;background-size:18px}.gallery-grid .frame:nth-child(6n+1) .photo-open{aspect-ratio:1.5}.navlinks{max-height:calc(100dvh - 72px);overflow-y:auto}.navlinks a{flex-shrink:0}.hero-copy .button{white-space:normal;text-align:center}dialog{padding:48px 45px 16px;max-width:calc(100vw - 12px)}dialog button{width:44px;height:44px}.close{right:4px}.prev{left:0}.next{right:0}}
 @media(max-width:360px){.nav{grid-template-columns:54px 1fr auto;gap:8px}.brand{width:54px}.nav-contact,.nav-toggle{padding-inline:10px}.nav-contact{font-size:12px}.nav-toggle{font-size:13px}.hero-copy{padding-inline:18px}.puppy h3{font-size:1.35rem}}
+
+ /* Longer, owner-approved puppy stories: retain the existing visual system. */
+ .puppies{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 22px}
+ .puppy h3{font-size:clamp(1.5rem,2.1vw,2rem)}
+ .puppy p{font-size:16px;line-height:1.65;margin-bottom:.75em}
+ .puppy p:last-child{margin-bottom:0}
+ .gazdis-after{max-width:720px;margin:48px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+ #tenyesztes>.lead+p{max-width:800px;color:var(--muted)}
+ @media(max-width:980px){.puppies{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 18px}}
+ @media(max-width:600px){.puppies{grid-template-columns:1fr;gap:32px}.puppy-shot .photo-open,.puppy-text-panel{aspect-ratio:5/4}.gazdis-after{margin-top:32px}}
