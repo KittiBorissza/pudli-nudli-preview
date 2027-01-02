@@ -30,3 +30,13 @@ dialog button:focus-visible{outline:2px solid var(--base);outline-offset:3px}
  #tenyesztes>.lead+p{max-width:800px;color:var(--muted)}
  @media(max-width:980px){.puppies{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 18px}}
  @media(max-width:600px){.puppies{grid-template-columns:1fr;gap:32px}.puppy-shot .photo-open,.puppy-text-panel{aspect-ratio:5/4}.gazdis-after{margin-top:32px}}
+
+/* Hero art direction: retain real dog photography; avoid cutting off the head. */
+.hero-portrait .photo-open img{object-position:center top}
+@media(max-width:760px){
+ .hero-media{display:block}
+ .hero-portrait .photo-open{aspect-ratio:4/3}
+ .hero-portrait .photo-open img{object-position:center top}
+ .hero-small{position:relative;right:auto;bottom:auto;width:44%;margin:-10px 12px 0 auto;border-width:3px;box-shadow:none}
+ .hero-copy{padding-top:12px}
+}
