@@ -44,3 +44,45 @@ dialog button:focus-visible{outline:2px solid var(--base);outline-offset:3px}
 /* Landscape hero portrait: preserve the entire face at narrow split widths. */
 @media (min-width:761px){.hero-portrait .photo-open img{object-position:center center}.hero-small{width:28%;right:3%;bottom:3%}}
 @media (min-width:761px) and (max-width:1050px){.hero-portrait .photo-open img{object-fit:contain;object-position:center center}.hero-small{width:30%;bottom:3%}}
+
+
+/* Motion: editorial photographs and lightweight interaction feedback only. */
+:root {
+  --motion-feedback: 140ms;
+  --motion-ui: 200ms;
+  --motion-panel: 240ms;
+  --motion-editorial: 460ms;
+  --motion-enter: cubic-bezier(.2,.8,.2,1);
+}
+/* Preserve photo framing; the pointer target and the hero portrait stay still. */
+.photo-open:hover img { transform: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .photo-open:not(.hero-portrait .photo-open):hover img { transform: scale(1.025); }
+  .photo-open::after { transition: opacity var(--motion-feedback) ease; }
+  .photo-open:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button,.nav-contact,.nav-toggle,dialog button {
+    transition: background-color var(--motion-feedback) ease, color var(--motion-feedback) ease, border-color var(--motion-feedback) ease;
+  }
+  .hero-small img {
+    animation: pn-photo-arrival var(--motion-editorial) var(--motion-enter);
+  }
+  .motion-enter {
+    animation: pn-photo-arrival var(--motion-editorial) var(--motion-enter);
+  }
+  dialog[open] { animation: pn-panel-arrival var(--motion-panel) var(--motion-enter); }
+  dialog[open]::backdrop { animation: pn-backdrop-arrival var(--motion-ui) ease-out; }
+  @keyframes pn-photo-arrival { from { opacity: .8; } to { opacity: 1; } }
+  @keyframes pn-panel-arrival { from { opacity: .82; } to { opacity: 1; } }
+  @keyframes pn-backdrop-arrival { from { opacity: .65; } to { opacity: 1; } }
+}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference) {
+  .navlinks.open { animation: pn-menu-arrival var(--motion-ui) var(--motion-enter); }
+  @keyframes pn-menu-arrival { from { opacity: .8; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion:reduce) {
+  .photo-open img { transition: none; transform: none; }
+}
+.button:active,.nav-contact:active { border-color: var(--accent); }
+.nav-toggle:active,dialog button:active { background-color: var(--sand); }
